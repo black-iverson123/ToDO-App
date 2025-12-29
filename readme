@@ -1,0 +1,74 @@
+FastAPI To-Do List
+===================
+
+Lightweight example To-Do list REST API built with FastAPI. This project demonstrates
+clean separation between web routes, services, models and simple in-memory/fake data
+stores. It includes unit tests for service layer logic.
+
+Features
+- FastAPI-based HTTP API for managing users and todos
+- Simple service layer and data modules to separate concerns
+- Example fake/in-memory data stores for quick local development
+- Unit tests for core business logic (service layer)
+
+Quick Start
+
+1. Create and activate a virtual environment (recommended):
+
+	```bash
+	python3 -m venv .venv
+	source .venv/bin/activate
+	```
+
+2. Install dependencies (the repository contains `requiremnts.txt`):
+
+	```bash
+	pip install -r requiremnts.txt
+	```
+
+3. Run the app locally using Uvicorn:
+
+	```bash
+	uvicorn app:app --reload
+	```
+
+4. Open the interactive API docs in your browser:
+
+	- Swagger UI: http://127.0.0.1:8000/docs
+	- ReDoc:       http://127.0.0.1:8000/redoc
+
+Project Layout (important files)
+
+- `app.py` — main FastAPI app entrypoint and route mounting
+- `auth.py` — authentication helpers (if present)
+- `web/` — FastAPI route handlers for `todos` and `users`
+- `service/` — business logic for todos and users (used by routes)
+- `models/` — pydantic models and request/response schemas
+- `data/` — thin wrappers around data access (real or fake)
+- `db/fake/` — simple in-memory fake stores used for tests and examples
+- `test/` — unit tests (service layer tests included)
+
+Testing
+
+Run unit tests with pytest:
+
+```bash
+pytest -q
+```
+
+Notes & Recommendations
+- The dependency file in this repo is named `requiremnts.txt` (typo). Consider
+  renaming to the conventional `requirements.txt` for compatibility with some tools.
+- The project uses simple in-memory/fake data modules; swap those with a real DB
+  integration when you need persistence.
+
+Contributing
+- Open an issue or submit a PR with improvements, tests, or fixes.
+
+License
+- This repository does not include a license file. Add one if you plan to make
+  the code public and want to clarify reuse terms.
+
+Contact
+- For questions or help, add an issue in the repo or contact the project owner.
+
