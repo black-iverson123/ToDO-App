@@ -20,16 +20,17 @@ Quick Start
 	source .venv/bin/activate
 	```
 
-2. Install dependencies (the repository contains `requiremnts.txt`):
+2. Install dependencies (the repository contains `requirements.txt`):
 
 	```bash
-	pip install -r requiremnts.txt
+	pip install -r requirements.txt
 	```
 
 3. Run the app locally using Uvicorn:
 
 	```bash
 	uvicorn app:app --reload
+    or python app.py
 	```
 
 4. Open the interactive API docs in your browser:
@@ -45,20 +46,11 @@ Project Layout (important files)
 - `service/` — business logic for todos and users (used by routes)
 - `models/` — pydantic models and request/response schemas
 - `data/` — thin wrappers around data access (real or fake)
-- `db/fake/` — simple in-memory fake stores used for tests and examples
-- `test/` — unit tests (service layer tests included)
 
-Testing
 
-Run unit tests with pytest:
 
-```bash
-pytest -q
-```
 
 Notes & Recommendations
-- The dependency file in this repo is named `requiremnts.txt` (typo). Consider
-  renaming to the conventional `requirements.txt` for compatibility with some tools.
 - The project uses simple in-memory/fake data modules; swap those with a real DB
   integration when you need persistence.
 
@@ -66,9 +58,6 @@ Contributing
 - Open an issue or submit a PR with improvements, tests, or fixes.
 
 License
-- This repository does not include a license file. Add one if you plan to make
-  the code public and want to clarify reuse terms.
+- MIT License
 
-Contact
-- For questions or help, add an issue in the repo or contact the project owner.
 
